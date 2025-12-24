@@ -1,0 +1,44 @@
+@using Rediff.App.Services
+@using Rediff.App.Models
+@inject AppState State
+@inject IGitService Git
+@inject IDiffParser Parser
+
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+        <label style="font-size: 0.85em; color: var(--text-secondary);">Base Ref</label>
+        <select @bind="State.BaseRef" style="padding: 6px; border: 1px solid var(--border-medium); border-radius: 4px; min-width: 200px;">
+            @foreach (var b in branches)
+            {
+                <option value="@b">@b</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn-secondary" @onclick="Swap" style="margin-top: 20px;">Swap</button>
+
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+        <label style="font-size: 0.85em; color: var(--text-secondary);">Head Ref</label>
+        <select @bind="State.HeadRef" style="padding: 6px; border: 1px solid var(--border-medium); border-radius: 4px; min-width: 200px;">
+            @foreach (var b in branches)
+            {
+                <option value="@b">@b</option>
+            }
+        </select>
+    </div>
+
+    <div style="margin-left: auto; margin-top: 20px; display: flex; align-items: center; gap: 12px;">
+        <div style="font-size: 0.85em; display: flex; gap: 8px; align-items: center;">
+             <label><input type="checkbox" @bind="State.Options.IgnoreWhitespace" /> Ignore Whitespace</label>
+             <label>Context: <input type="number" @bind="State.Options.ContextLines" style="width: 40px;" min="0" /></label>
+        </div>
+        <button class="btn-primary" @onclick="CreateDiff" disabled="@(State.IsLoading)">
+            @if (State.IsLoading) { <span>Loading...</span> } else { <span>Create Diff</span> }
+        </button>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(error))
+{
+    <div style="color: var(--danger); margin-top: 8px;">@error</div>
+}

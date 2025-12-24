@@ -1,0 +1,20 @@
+@using Rediff.App.Services
+@inject AppState State
+@inject IGitService Git
+
+<div style="max-width: 600px; margin: 100px auto; padding: 20px; background: white; border: 1px solid var(--border-light); border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+    <h2 style="margin-top: 0;">Open Repository</h2>
+    <div style="margin-bottom: 16px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Repository Path</label>
+        <div style="display: flex; gap: 8px;">
+            <input @bind="path" @bind:event="oninput" @onkeyup="HandleKeyUp" placeholder="C:\Path\To\Repo" style="flex: 1; padding: 8px; border: 1px solid var(--border-medium); border-radius: 4px;" />
+            <button class="btn-primary" @onclick="OpenRepo">Open</button>
+        </div>
+        @if (!string.IsNullOrEmpty(error))
+        {
+            <div style="margin-top: 8px; color: var(--danger);">@error</div>
+        }
+    </div>
+    
+    <!-- Todo: Recent repos list -->
+</div>

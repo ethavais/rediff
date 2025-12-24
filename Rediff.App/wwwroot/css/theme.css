@@ -1,0 +1,88 @@
+:root {
+  /* Primary Colors */
+  --primary-white: #FFFFFF;
+  --secondary-white: #F8F9FA;
+  --accent-silver: #E9ECEF;
+  --accent-light-blue: #E3F2FD;
+  --accent-blue: #2196F3;
+
+  /* Text Colors */
+  --text-primary: #212529;
+  --text-secondary: #6C757D;
+  --text-accent: #2196F3;
+
+  /* Status Colors */
+  --success-green: #28A745;
+  --warning-yellow: #FFC107;
+  --error-red: #DC3545;
+  --info-blue: #17A2B8;
+
+  /* Border Colors */
+  --border-light: #E9ECEF;
+  --border-medium: #DEE2E6;
+
+  /* Button Colors */
+  --button-primary: #2196F3;
+  --button-secondary: #E9ECEF;
+  --button-hover: #1976D2;
+  --button-disabled: #BDBDBD;
+
+  --bg: var(--secondary-white);
+  --panel-bg: var(--primary-white);
+  --muted: var(--text-secondary);
+  --success: var(--success-green);
+  --danger: var(--error-red);
+}
+
+body {
+  font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system;
+  background: var(--bg);
+  color: var(--text-primary);
+  margin: 0;
+  font-size: 14px;
+}
+
+/* header */
+.app-header {
+  padding: 12px 20px;
+  background: linear-gradient(90deg, var(--panel-bg), var(--secondary-white));
+  border-bottom: 1px solid var(--border-light);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* controls */
+.controls {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+/* buttons */
+.btn-primary {
+  background: var(--button-primary);
+  color: white;
+  border-radius: 8px;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.btn-secondary {
+  background: var(--button-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Diff viewer */
+.diff-container { padding: 16px; }
+.file-row { display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid var(--border-light); }
+.hunk { background: #fafbfd; border: 1px solid var(--accent-silver); margin:8px 0; border-radius:6px; overflow:auto; }
+.hunk-line { font-family: "Menlo", monospace; white-space: pre; padding:2px 8px; }
+.hunk-line.add { background: #ecf9f1; color: var(--success); }
+.hunk-line.remove { background: #fff5f5; color: var(--danger); }
+.hunk-line.context { background: white; color: var(--text-primary); }
+.linenum { color: var(--muted); width:72px; display:inline-block; text-align:right; padding-right:12px; border-right: 1px solid var(--border-light); margin-right: 8px; user-select: none; }

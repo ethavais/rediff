@@ -1,0 +1,42 @@
+@page "/"
+@inject Rediff.App.Services.AppState State
+@inject Rediff.App.Services.IGitService Git
+
+<div class="app-container" style="display: flex; flex-direction: column; height: 100vh;">
+    <header class="app-header">
+        <div style="font-weight: bold; font-size: 1.2em;">Rediff</div>
+        @if (!string.IsNullOrEmpty(State.RepoPath))
+        {
+            <div style="margin-left: 20px; color: var(--text-secondary);">@State.RepoPath</div>
+            <div class="controls" style="margin-left: auto;">
+                 <button class="btn-secondary" @onclick="ResetRepo">Change Repo</button>
+            </div>
+        }
+    </header>
+
+    <main class="main-content" style="flex: 1; overflow: hidden; display: flex; flex-direction: column;">
+        @if (string.IsNullOrEmpty(State.RepoPath))
+        {
+            <ProjectPicker />
+        }
+        else
+        {
+            <div class="toolbar" style="padding: 10px 20px; border-bottom: 1px solid var(--border-light); background: #fff;">
+                <BranchSelect />
+            </div>
+
+            @if (State.CurrentDiff != null)
+            {
+                <div style="flex: 1; overflow: hidden;">
+                    <DiffViewer />
+                </div>
+            }
+            else
+            {
+                <div style="padding: 40px; text-align: center; color: var(--text-secondary);">
+                    Select branches and click "Create Diff" to start.
+                </div>
+            }
+        }
+    </main>
+</div>
